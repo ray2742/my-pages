@@ -3,253 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#9fd2f3">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f3e60">
 <title>Two Lifts, Three Games</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ice: #EEF3F7;
-    --surface: #FFFFFF;
-    --ink: #13202A;
-    --muted: #5B6B78;
-    --line: #D3DDE5;
-    --red: #C8102E;
-    --blue: #0A4FA8;
-    --red-fill: #C8102E;
-    --blue-fill: #0A4FA8;
-    --red-tint: #FBE9EC;
-    --blue-tint: #E6EEF9;
-    --puck: #15191D;
-    --puck-ink: #FFFFFF;
-    --display: "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-    --body: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color-scheme: light;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light dark;
+    --bg: #f2f2f7; --card: #fff; --ink: #0b0b0d; --muted: #62626a; --line: #dcdce1;
+    --glass: rgb(255 255 255 / .66); --rim: rgb(255 255 255 / .9); --spec: #fff; --glow: rgb(255 255 255 / .45); --on: rgb(0 0 0 / .09);
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ice: #0D1821;
-      --surface: #14232F;
-      --ink: #E8F0F6;
-      --muted: #94A6B5;
-      --line: #24384A;
-      --red: #FF6B7A;
-      --blue: #6AB0FF;
-      --red-fill: #D63447;
-      --blue-fill: #2F7FE0;
-      --red-tint: #2A1820;
-      --blue-tint: #132840;
-      --puck: #000000;
-      --puck-ink: #E8F0F6;
-      color-scheme: dark;
+    :root {
+      --bg: #000; --card: #1c1c1e; --ink: #fff; --muted: #a4a4ac; --line: #36363a;
+      --glass: rgb(48 49 55 / .68); --rim: rgb(255 255 255 / .22); --spec: rgb(255 255 255 / .75); --glow: rgb(255 255 255 / .07); --on: rgb(255 255 255 / .17);
     }
   }
-  :root[data-theme="dark"] {
-    --ice: #0D1821;
-    --surface: #14232F;
-    --ink: #E8F0F6;
-    --muted: #94A6B5;
-    --line: #24384A;
-    --red: #FF6B7A;
-    --blue: #6AB0FF;
-    --red-fill: #D63447;
-    --blue-fill: #2F7FE0;
-    --red-tint: #2A1820;
-    --blue-tint: #132840;
-    --puck: #000000;
-    --puck-ink: #E8F0F6;
-    color-scheme: dark;
-  }
+  @media (prefers-reduced-transparency: reduce) { :root { --glass: var(--card); } }
 
-  *, *::before, *::after { box-sizing: inherit; }
-  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4.25rem); }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; letter-spacing: -.01em; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  main { max-width: 632px; margin: 0 auto; padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  ul, ol { list-style: none; }
+  h1, h2 { letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; }
+  h1 { font-size: 34px; font-weight: 800; }
+  .chev { width: 9px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-  body {
-    margin: 0;
-    background: var(--ice);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 1rem;
-    line-height: 1.45;
-    -webkit-text-size-adjust: 100%;
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    backdrop-filter: blur(10px) saturate(180%);
+    box-shadow: inset 0 0 0 .5px var(--rim), inset 2px 2px 3px -2px var(--spec), inset -2px -2px 3px -2px var(--spec), inset 0 0 14px var(--glow), 0 10px 30px rgb(0 0 0 / .18), 0 1px 3px rgb(0 0 0 / .1);
   }
-  .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1rem 3rem; }
 
-  /* Hero */
-  .hero { padding: 1.75rem 0 0.75rem; }
-  h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.75rem, 12vw, 4rem);
-    line-height: 0.9;
-    letter-spacing: -0.005em;
-    margin: 0 0 0.6rem;
-  }
-  .hero p { margin: 0; color: var(--muted); max-width: 32rem; }
+  /* Season color fading into the page background */
+  :root { --wash: #9fd2f3; }
+  body::before { content: ""; position: absolute; inset: 0 0 auto; height: 380px; z-index: -1; background: linear-gradient(var(--wash), var(--bg)); }
 
-  /* Sticky week strip */
-  .week {
-    position: sticky;
-    top: env(safe-area-inset-top, 0px);
-    z-index: 10;
-    background: var(--ice);
-    padding: 0.6rem 0;
+  /* Day colors: --accent for text, --fill behind white text */
+  .blue { --accent: #0062cc; --tint: #dbe9f8; --fill: #0a6fe0; }
+  .red { --accent: #c81025; --tint: #f8dcdf; --fill: #d3213a; }
+  .green { --accent: #1c7a35; --tint: #dcebe0; --fill: #1d8440; }
+  @media (prefers-color-scheme: dark) {
+    :root { --wash: #0f3e60; }
+    .blue { --accent: #5aabff; --tint: #25303d; }
+    .red { --accent: #ff7a75; --tint: #3c292a; }
+    .green { --accent: #45dc6b; --tint: #223729; }
   }
-  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
-  .day {
-    display: block;
-    text-align: center;
-    padding: 0.55rem 0;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--muted);
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.1rem;
-    line-height: 1.1;
-    text-decoration: none;
-  }
-  .day.game { background: var(--puck); border-color: var(--puck); color: var(--puck-ink); }
-  a.day { color: #FFFFFF; }
-  a.day-thu { background: var(--red-fill); border-color: var(--red-fill); }
-  a.day-sat { background: var(--blue-fill); border-color: var(--blue-fill); }
-  a.day:active { opacity: 0.75; }
-  a.day:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .key { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--muted); }
 
-  /* Day sections */
-  .plan { margin-top: 2.25rem; }
-  .plan-thu { --accent: var(--red); --tint: var(--red-tint); }
-  .plan-sat { --accent: var(--blue); --tint: var(--blue-tint); }
-  .plan-head { border-top: 6px solid var(--accent); padding-top: 0.7rem; }
-  .plan h2 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.4rem, 10vw, 3.25rem);
-    line-height: 0.95;
-    margin: 0;
-    color: var(--accent);
-  }
-  .plan-sub { font-weight: 600; margin: 0.2rem 0 0.15rem; }
-  .plan-intro { color: var(--muted); margin: 0 0 1.1rem; }
+  main { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 
-  .warmup h3, .lifts-title {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin: 0 0 0.4rem;
-  }
-  .warmup ul {
-    list-style: none;
-    margin: 0 0 1.25rem;
-    padding: 0.75rem 0.9rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.3rem 1rem;
-    font-size: 0.93rem;
-  }
-  @media (max-width: 360px) { .warmup ul { grid-template-columns: 1fr; } }
+  .hero { padding: 44px 0 6px; }
+  .hero h1 { margin-bottom: 8px; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 18px; padding: 6px; border-radius: 22px; background: var(--card); }
+  .week > * { position: relative; display: grid; place-items: center; height: 48px; border-radius: 16px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .week a { background: var(--fill); color: #fff; }
+  .week .game { color: var(--ink); padding-bottom: 12px; }
+  .puck { position: absolute; bottom: 6px; left: calc(50% - 7.5px); width: 15px; height: 9px; fill: currentColor; }
+  .puck ellipse { stroke: var(--card); stroke-width: 1.5; }
+  .key { padding: 0 14px; margin-top: 8px; font-size: 14px; color: var(--muted); }
 
-  ol.lifts { list-style: none; margin: 0; padding: 0; }
-  ol.lifts li {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr auto;
-    gap: 0 0.75rem;
-    align-items: start;
-    padding: 0.85rem 0;
-    border-top: 1px solid var(--line);
-  }
-  ol.lifts li:last-child { border-bottom: 1px solid var(--line); }
-  .n {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.2rem;
-    line-height: 1.2;
-    color: var(--accent);
-  }
-  .name { font-weight: 600; font-size: 1.05rem; line-height: 1.25; }
-  .note { color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
-  .dose { text-align: right; }
-  .rx {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 1.4rem;
-    line-height: 1.05;
-    white-space: nowrap;
-  }
-  .rest { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; white-space: nowrap; }
+  .day { padding-top: 30px; }
+  .head { padding: 0 6px 12px; }
+  .head h2 { font-size: 28px; font-weight: 700; }
+  .sub { font-weight: 600; color: var(--accent); text-wrap: pretty; }
+  .intro { font-size: 15px; color: var(--muted); }
 
-  .callout {
-    margin: 1rem 0 0;
-    padding: 0.8rem 1rem;
-    background: var(--tint);
-    border-left: 4px solid var(--accent);
-    border-radius: 0 10px 10px 0;
-  }
-  .callout strong { font-weight: 600; }
+  .card { margin-bottom: 12px; padding: 16px 18px; border-radius: 26px; background: var(--card); }
+  .card h3 { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 17px; font-weight: 600; }
+  .card h3 span { font-weight: 400; color: var(--muted); }
+  .card b, dt { font-weight: 600; }
+  .warmup ul { display: grid; gap: 5px; font-size: 16px; }
 
-  /* Rest of week */
-  .notes { margin-top: 2.75rem; border-top: 6px solid var(--puck); padding-top: 0.7rem; }
-  .notes h2 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2rem, 8vw, 2.5rem);
-    line-height: 1;
-    margin: 0 0 0.9rem;
-  }
-  .notes dl {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 0;
-    margin: 0;
-  }
-  .notes dt, .notes dd { padding: 0.7rem 0; border-top: 1px solid var(--line); margin: 0; }
-  .notes dt {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.15rem;
-    line-height: 1.25;
-  }
+  .lifts { padding: 4px 18px; }
+  .lifts li { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 0 12px; padding: 13px 0; }
+  .lifts li + li::before { content: ""; position: absolute; top: 0; left: 42px; right: 0; border-top: 1px solid var(--line); }
+  .n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; font-weight: 700; color: var(--accent); background: var(--tint); }
+  .lifts p { margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--muted); text-wrap: pretty; }
+  .dose { text-align: right; white-space: nowrap; }
+  .rx { display: block; font: 700 20px/1.2 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; }
+  .rx small { font-size: 14px; font-weight: 600; }
+  .rest { display: block; font-size: 13px; color: var(--muted); }
+
+  .conditioning p { margin-top: 2px; font-size: 15px; color: var(--muted); }
+  .tip { font-size: 15px; background: var(--tint); }
+
+  .notes dl { padding: 4px 18px; }
+  .notes dl div { padding: 12px 0; }
+  .notes dl div + div { border-top: 1px solid var(--line); }
+  dd { font-size: 15px; color: var(--muted); }
+
+  /* Floating glass bar: back button + day tabs */
+  .bar { position: fixed; z-index: 10; bottom: max(18px, env(safe-area-inset-bottom)); left: 0; right: 0; display: flex; gap: 10px; max-width: 432px; margin: 0 auto; padding: 0 16px; pointer-events: none; }
+  .bar .glass { pointer-events: auto; height: 62px; border-radius: 31px; }
+  .back { flex: none; width: 62px; display: grid; place-items: center; }
+  .tabs { flex: 1; display: flex; gap: 2px; padding: 5px; }
+  .tabs a { flex: 1; display: grid; place-items: center; border-radius: 26px; font-size: 16px; font-weight: 600; }
+  .tabs a[aria-current] { background: var(--on); color: var(--accent, var(--ink)); }
+  .back:active, .tabs a:active, .week a:active { transform: scale(.96); }
+  @media (max-width: 350px) { .tabs a { font-size: 14px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
+<main>
 
   <header class="hero">
-    <h1>Two lifts,<br>three games</h1>
+    <h1>Two lifts, three games</h1>
     <p>Thursday keeps the strength and builds your wind. Saturday sharpens speed. Everything else is hockey and recovery.</p>
+    <div class="week">
+      <span class="game">Sun<svg class="puck" viewBox="0 0 24 14" role="img" aria-label="Game night"><path d="M1 5v4c0 2.5 5 4.5 11 4.5S23 11.5 23 9V5z"/><ellipse cx="12" cy="5" rx="11" ry="4.5"/></svg></span>
+      <span>Mon</span>
+      <span class="game">Tue<svg class="puck" viewBox="0 0 24 14" role="img" aria-label="Game night"><path d="M1 5v4c0 2.5 5 4.5 11 4.5S23 11.5 23 9V5z"/><ellipse cx="12" cy="5" rx="11" ry="4.5"/></svg></span>
+      <span class="game">Wed<svg class="puck" viewBox="0 0 24 14" role="img" aria-label="Game night"><path d="M1 5v4c0 2.5 5 4.5 11 4.5S23 11.5 23 9V5z"/><ellipse cx="12" cy="5" rx="11" ry="4.5"/></svg></span>
+      <a class="red" href="#thursday">Thu</a>
+      <span>Fri</span>
+      <a class="blue" href="#saturday">Sat</a>
+    </div>
+    <p class="key">A puck marks a game night. Tap Thu or Sat to jump to that workout.</p>
   </header>
 
-  <nav class="week" aria-label="Week">
-    <div class="days">
-      <span class="day game" title="Game night">Sun</span>
-      <span class="day">Mon</span>
-      <span class="day game" title="Game night">Tue</span>
-      <span class="day game" title="Game night">Wed</span>
-      <a class="day day-thu" href="#thursday">Thu</a>
-      <span class="day">Fri</span>
-      <a class="day day-sat" href="#saturday">Sat</a>
-    </div>
-  </nav>
-  <p class="key">Black days are game nights. Tap Thu or Sat to jump to that workout.</p>
-
   <!-- THURSDAY -->
-  <section class="plan plan-thu" id="thursday">
-    <div class="plan-head">
+  <section class="day red" id="thursday">
+    <div class="head">
       <h2>Thursday</h2>
-      <p class="plan-sub">Strength and conditioning, about 45 min</p>
-      <p class="plan-intro">Heavy weight, low volume, nothing to failure. Conditioning goes last.</p>
+      <p class="sub">Strength and conditioning, about 45 min</p>
+      <p class="intro">Heavy weight, low volume, nothing to failure. Conditioning goes last.</p>
     </div>
-
-    <div class="warmup">
-      <h3>Warm-up, 5 min</h3>
+    <div class="card warmup">
+      <h3>Warm-up <span>5 min</span></h3>
       <ul>
         <li>Foam roll quads and glutes</li>
         <li>Couch stretch, 30 sec/side</li>
@@ -257,58 +141,55 @@
         <li>Glute bridges, 10</li>
       </ul>
     </div>
-
-    <ol class="lifts">
+    <ol class="card lifts">
       <li>
         <span class="n">1</span>
-        <div><div class="name">Sled push</div><div class="note">Heavy, about 50–75% of body weight on the sled</div></div>
-        <div class="dose"><div class="rx">3 × 15 yd</div><div class="rest">Walk back</div></div>
+        <div><b>Sled push</b><p>Heavy, about 50–75% of body weight on the sled</p></div>
+        <div class="dose"><span class="rx">3 × 15<small> yd</small></span><span class="rest">Walk back</span></div>
       </li>
       <li>
         <span class="n">2</span>
-        <div><div class="name">Trap bar deadlift</div><div class="note">Stop with 1–2 reps left in the tank</div></div>
-        <div class="dose"><div class="rx">3 × 4–5</div><div class="rest">2 min rest</div></div>
+        <div><b>Trap bar deadlift</b><p>Stop with 1–2 reps left in the tank</p></div>
+        <div class="dose"><span class="rx">3 × 4–5</span><span class="rest">2 min rest</span></div>
       </li>
       <li>
         <span class="n">3</span>
-        <div><div class="name">Bulgarian split squat</div></div>
-        <div class="dose"><div class="rx">2 × 6–8/side</div><div class="rest">90 sec rest</div></div>
+        <div><b>Bulgarian split squat</b></div>
+        <div class="dose"><span class="rx">2 × 6–8<small>/side</small></span><span class="rest">90 sec rest</span></div>
       </li>
       <li>
         <span class="n">4</span>
-        <div><div class="name">Barbell bench press</div></div>
-        <div class="dose"><div class="rx">3 × 5</div><div class="rest">90 sec rest</div></div>
+        <div><b>Barbell bench press</b></div>
+        <div class="dose"><span class="rx">3 × 5</span><span class="rest">90 sec rest</span></div>
       </li>
       <li>
         <span class="n">5</span>
-        <div><div class="name">Lat pulldown</div></div>
-        <div class="dose"><div class="rx">2 × 8</div><div class="rest">90 sec rest</div></div>
+        <div><b>Lat pulldown</b></div>
+        <div class="dose"><span class="rx">2 × 8</span><span class="rest">90 sec rest</span></div>
       </li>
       <li>
         <span class="n">6</span>
-        <div><div class="name">Adductor machine</div><div class="note">Groin injury insurance</div></div>
-        <div class="dose"><div class="rx">2 × 12</div><div class="rest">60 sec rest</div></div>
+        <div><b>Adductor machine</b><p>Groin injury insurance</p></div>
+        <div class="dose"><span class="rx">2 × 12</span><span class="rest">60 sec rest</span></div>
       </li>
       <li>
         <span class="n">7</span>
-        <div><div class="name">Conditioning, bike</div><div class="note">30 sec hard / 60 sec easy, after 1 min easy spin. Hard but repeatable, about 8 out of 10. Bike, not rower. Add a round every 1–2 weeks, up to 8.</div></div>
-        <div class="dose"><div class="rx">6 rounds</div><div class="rest">About 10 min</div></div>
+        <div><b>Conditioning, bike</b><p>30 sec hard / 60 sec easy, after 1 min easy spin. Hard but repeatable, about 8 out of 10. Bike, not rower. Add a round every 1–2 weeks, up to 8.</p></div>
+        <div class="dose"><span class="rx">6<small> rounds</small></span><span class="rest">About 10 min</span></div>
       </li>
     </ol>
-
-    <p class="callout"><strong>Wrecked from the back-to-back?</strong> Drop every lift to 2 sets, keep the weight the same, and cut conditioning to 4 rounds. The load maintains strength; the sets are expendable.</p>
+    <p class="card tip"><b>Wrecked from the back-to-back?</b> Drop every lift to 2 sets, keep the weight the same, and cut conditioning to 4 rounds. The load maintains strength; the sets are expendable.</p>
   </section>
 
   <!-- SATURDAY -->
-  <section class="plan plan-sat" id="saturday">
-    <div class="plan-head">
+  <section class="day blue" id="saturday">
+    <div class="head">
       <h2>Saturday</h2>
-      <p class="plan-sub">Speed and game primer, about 35 min</p>
-      <p class="plan-intro">Day before a game: prime the legs, don’t tire them.</p>
+      <p class="sub">Speed and game primer, about 35 min</p>
+      <p class="intro">Day before a game: prime the legs, don’t tire them.</p>
     </div>
-
-    <div class="warmup">
-      <h3>Warm-up, 5 min</h3>
+    <div class="card warmup">
+      <h3>Warm-up <span>5 min</span></h3>
       <ul>
         <li>90/90 hip switches, 8/side</li>
         <li>Cossack squats, 6/side</li>
@@ -316,71 +197,85 @@
         <li>Leg swings, 10</li>
       </ul>
     </div>
-
-    <ol class="lifts">
+    <ol class="card lifts">
       <li>
         <span class="n">1</span>
-        <div><div class="name">Box jumps</div><div class="note">Full reset between reps</div></div>
-        <div class="dose"><div class="rx">3 × 3</div><div class="rest">60–90 sec rest</div></div>
+        <div><b>Box jumps</b><p>Full reset between reps</p></div>
+        <div class="dose"><span class="rx">3 × 3</span><span class="rest">60–90 sec rest</span></div>
       </li>
       <li>
         <span class="n">2</span>
-        <div><div class="name">Lateral skater jumps</div><div class="note">Continuous and fast, minimal ground contact. Stay at 2 sets until your hips feel fully normal.</div></div>
-        <div class="dose"><div class="rx">2 × 4/side</div><div class="rest">60–90 sec rest</div></div>
+        <div><b>Lateral skater jumps</b><p>Continuous and fast, minimal ground contact. Stay at 2 sets until your hips feel fully normal.</p></div>
+        <div class="dose"><span class="rx">2 × 4<small>/side</small></span><span class="rest">60–90 sec rest</span></div>
       </li>
       <li>
         <span class="n">3</span>
-        <div><div class="name">Out-and-back sprint</div><div class="note">Lean, sprint 10 yd, plant and turn, sprint back. The sled works as your marker.</div></div>
-        <div class="dose"><div class="rx">4 reps</div><div class="rest">90+ sec rest</div></div>
+        <div><b>Out-and-back sprint</b><p>Lean, sprint 10 yd, plant and turn, sprint back. The sled works as your marker.</p></div>
+        <div class="dose"><span class="rx">4<small> reps</small></span><span class="rest">90+ sec rest</span></div>
       </li>
       <li>
         <span class="n">4</span>
-        <div><div class="name">Cable woodchop</div><div class="note">Arms long. Rotate from hips and upper back, not low back.</div></div>
-        <div class="dose"><div class="rx">3 × 8/side</div><div class="rest">60 sec rest</div></div>
+        <div><b>Cable woodchop</b><p>Arms long. Rotate from hips and upper back, not low back.</p></div>
+        <div class="dose"><span class="rx">3 × 8<small>/side</small></span><span class="rest">60 sec rest</span></div>
       </li>
       <li>
         <span class="n">5</span>
-        <div><div class="name">Pallof press</div><div class="note">Or farmer’s walk, 2 × 40 yd</div></div>
-        <div class="dose"><div class="rx">2 × 10/side</div><div class="rest">45 sec rest</div></div>
+        <div><b>Pallof press</b><p>Or farmer’s walk, 2 × 40 yd</p></div>
+        <div class="dose"><span class="rx">2 × 10<small>/side</small></span><span class="rest">45 sec rest</span></div>
       </li>
       <li>
         <span class="n">6</span>
-        <div><div class="name">Face pulls</div></div>
-        <div class="dose"><div class="rx">3 × 15</div><div class="rest">60 sec rest</div></div>
+        <div><b>Face pulls</b></div>
+        <div class="dose"><span class="rx">3 × 15</span><span class="rest">60 sec rest</span></div>
       </li>
       <li>
         <span class="n">7</span>
-        <div><div class="name">Wrist roller</div><div class="note">Then hammer pronation/supination, 2 × 10/side</div></div>
-        <div class="dose"><div class="rx">2–3 trips</div></div>
+        <div><b>Wrist roller</b><p>Then hammer pronation/supination, 2 × 10/side</p></div>
+        <div class="dose"><span class="rx">2–3<small> trips</small></span></div>
       </li>
     </ol>
-
-    <p class="callout"><strong>Leave feeling faster than you showed up.</strong> If you’re gassed, burning, or sore, you overdid it.</p>
+    <p class="card tip"><b>Leave feeling faster than you showed up.</b> If you’re gassed, burning, or sore, you overdid it.</p>
   </section>
 
-  <!-- REST OF WEEK -->
-  <section class="notes">
-    <h2>Rest of the week</h2>
-    <dl>
-      <dt>Monday</dt>
-      <dd>Most important recovery day. 25–30 min easy bike or pool at a conversational pace, then sauna and cold plunge.</dd>
-      <dt>Thursday</dt>
-      <dd>Sauna and cold plunge are fine after lifting. Cold blunts strength gains, but you’re maintaining, so recovery wins.</dd>
-      <dt>Friday</dt>
-      <dd>25–30 min easy bike or pool at a conversational pace. Builds the aerobic base that gets your wind back between shifts.</dd>
-      <dt>Saturday</dt>
-      <dd>Keep the sauna short and hydrate. You play tomorrow.</dd>
-      <dt>Hot days</dt>
-      <dd>Cut sauna time in half or go cold only.</dd>
-      <dt>Game days</dt>
-      <dd>Couch stretch 45 sec/side, 90/90 hold 45 sec/side, deep squat hold 60 sec before the ice.</dd>
-      <dt>Fuel</dt>
-      <dd>Eat at maintenance on game days with real gluten-free carbs: rice, potatoes, corn tortillas, fruit. Save the deficit for off days.</dd>
-      <dt>Progression</dt>
-      <dd>Keep loads heavy. Add weight only when the top of the rep range feels easy. Speed work gets sharper, not longer.</dd>
+  <!-- NOTES -->
+  <section class="day notes" id="notes">
+    <div class="head"><h2>Rest of the week</h2></div>
+    <dl class="card">
+      <div><dt>Monday</dt><dd>Most important recovery day. 25–30 min easy bike or pool at a conversational pace, then sauna and cold plunge.</dd></div>
+      <div><dt>Thursday</dt><dd>Sauna and cold plunge are fine after lifting. Cold blunts strength gains, but you’re maintaining, so recovery wins.</dd></div>
+      <div><dt>Friday</dt><dd>25–30 min easy bike or pool at a conversational pace. Builds the aerobic base that gets your wind back between shifts.</dd></div>
+      <div><dt>Saturday</dt><dd>Keep the sauna short and hydrate. You play tomorrow.</dd></div>
+      <div><dt>Hot days</dt><dd>Cut sauna time in half or go cold only.</dd></div>
+      <div><dt>Game days</dt><dd>Couch stretch 45 sec/side, 90/90 hold 45 sec/side, deep squat hold 60 sec before the ice.</dd></div>
+      <div><dt>Fuel</dt><dd>Eat at maintenance on game days with real gluten-free carbs: rice, potatoes, corn tortillas, fruit. Save the deficit for off days.</dd></div>
+      <div><dt>Progression</dt><dd>Keep loads heavy. Add weight only when the top of the rep range feels easy. Speed work gets sharper, not longer.</dd></div>
     </dl>
   </section>
 
-</div>
+</main>
+
+<nav class="bar" aria-label="Jump to">
+  <a class="back glass" href="index.html" aria-label="All plans"><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2l-8 8 8 8"/></svg></a>
+  <div class="tabs glass">
+    <a class="red" href="#thursday">Thu</a>
+    <a class="blue" href="#saturday">Sat</a>
+    <a href="#notes">Notes</a>
+  </div>
+</nav>
+
+<script>
+  // Highlight the tab for the section on screen
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const sections = tabs.map(t => document.querySelector(t.hash));
+  function mark() {
+    let i = 0;
+    sections.forEach((s, n) => { if (s.getBoundingClientRect().top < innerHeight * .4) i = n; });
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = sections.length - 1;
+    tabs.forEach((t, n) => n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+  }
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+</script>
 </body>
 </html>
